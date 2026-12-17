@@ -26,7 +26,20 @@ function page($vue, $donnees = []) {
 }
 
 Flight::route('GET /', function () {
-    page('home', ['titre' => 'Atelier éditorial', 'pageActive' => 'accueil']);
+    $categories = (new categorie())->liste_categorie();
+    $nouveautesParCategorie = [];
+
+    $nbCategories = count($categories);
+    for ($i = 0; $i < $nbCategories; $i++) {
+        $catId = (int) $categories[$i]['id'];
+        $nouveautesParCategorie[$catId] = produit::derniers_produits($catId, 3);
+    }
+
+    page('home', [
+        'titre'                  => 'Atelier éditorial',
+        'pageActive'             => 'accueil',
+        'nouveautesParCategorie' => $nouveautesParCategorie
+    ]);
 });
 
 Flight::route('GET /products', function () {
@@ -50,7 +63,7 @@ Flight::route('GET /categorie/@id', function ($id) {
     ]);
 });
 
-Flight::route('GET /product', function () {
+Flight::route('GET /product(/@id)', function () {
     page('single-product', ['titre' => 'Air Force 1 X', 'pageActive' => 'produits']);
 });
 
