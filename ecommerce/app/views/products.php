@@ -28,7 +28,7 @@
           }
           $offsetClass = ($i % 3 === 1) ? ' product-card-offset' : '';
         ?>
-        <a href="/product?id=<?= (int) $p['id'] ?>" class="product-card product-card-lg<?= $offsetClass ?>">
+        <a href="/product/<?= (int) $p['id'] ?>" class="product-card product-card-lg<?= $offsetClass ?>">
           <img src="<?= htmlspecialchars($photo) ?>" alt="<?= htmlspecialchars($p['nom']) ?>" class="product-img">
           <span class="product-meta">
             <span class="product-name product-name-lg"><?= htmlspecialchars($p['nom']) ?></span>

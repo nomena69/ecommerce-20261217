@@ -50,8 +50,23 @@ Flight::route('GET /categorie/@id', function ($id) {
     ]);
 });
 
-Flight::route('GET /product', function () {
-    page('single-product', ['titre' => 'Air Force 1 X', 'pageActive' => 'produits']);
+
+Flight::route('GET /product/@id', function ($id) {
+    $idProduit = (int) $id;
+    $produit = produit::fiche_produit($idProduit);
+
+    if (!$produit) {
+        Flight::halt(404, 'Produit non trouvé');
+    }
+
+    $produitsSimilaires = produit::produits_similaires($idProduit, $produit['categorie_id'], 3);
+
+    page('single-product', [
+        'titre'             => $produit['nom'],
+        'pageActive'        => 'produits',
+        'produit'           => $produit,
+        'produitsSimilaires'=> $produitsSimilaires
+    ]);
 });
 
 Flight::start();
