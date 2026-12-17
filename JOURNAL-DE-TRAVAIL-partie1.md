@@ -35,7 +35,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | b23e3f2 |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Gemini | En cours |  |
 | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
 

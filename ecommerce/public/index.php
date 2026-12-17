@@ -12,16 +12,10 @@ function page($vue, $donnees = []) {
     $titre      = $donnees['titre'] ?? 'Atelier éditorial';
     $pageActive = $donnees['pageActive'] ?? '';
 
-    $header  = Flight::view()->render('partials/header', ['pageActive' => $pageActive], true);
-    $contenu = Flight::view()->render($vue, $donnees, true);
-    $footer  = Flight::view()->render('partials/footer', [], true);
-
-    Flight::render('layout', [
-        'titre'   => $titre,
-        'header'  => $header,
-        'contenu' => $contenu,
-        'footer'  => $footer
-    ]);
+    Flight::render('partials/header', ['pageActive' => $pageActive], 'header');
+    Flight::render('partials/footer', [], 'footer');
+    Flight::render($vue, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
 }
 
 Flight::route('GET /', function () {
