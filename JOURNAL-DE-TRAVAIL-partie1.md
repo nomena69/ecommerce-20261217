@@ -214,8 +214,11 @@ Coller ici le résultat de la commande suivante, exécutée à la fin du TD :
 
 ```text
 git shortlog -sne --all
-```
 
+     8  Helinombana <helinombana@gmail.com>
+     6  nomena69 <nomena.rajaonson7@gmail.com>
+```
+    
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 |---|---|---|---|
 | | | | |
