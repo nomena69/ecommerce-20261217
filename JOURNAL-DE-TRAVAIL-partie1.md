@@ -34,7 +34,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | Init-Structure |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | b23e3f2 |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
 | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
@@ -47,7 +47,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
-| 17/12/2026 | 9h10 | 10h10  | RAJAONSON Nomena Frédéric | 1 | Création de la structure Flight, séparation des styles, header et footer | home.php, products.php, single-products.php  |  | OK  |
+| 17/12/2026 | 9h10 | 10h10  | RAJAONSON Nomena Frédéric | 0 | Création de la structure Flight, séparation des styles, header et footer | home.php, products.php, single-products.php  | b23e3f2  | OK  |
 | | | | | | | | | |
 | | | | | | | | | |
 | | | | | | | | | |
@@ -62,52 +62,53 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 9h11
+- **Auteur :** RAJAONSON Nomena Frédéric
+- **Outil et modèle :** Gemini
+- **Étape concernée :** 0
+- **Objectif visé :** séparer le css, les header et footer
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+extrais le css de toute ces pages, de sorte à ce qu'il n y ait que du css propre, mets les dans un fichier style.css situé dans un dossier assets. Aussi il y a des les headers et footers qui se repetent sur chaque page, separe les des pages aussi, mets les dans des fichiers header.html et footer.html qu'on va include sur chaque page
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> il a mis les styles dans un style.css et crée les classes nécessaires dans la balises des pages. Il a crée des pages footer.html et header.html séparé qu'on inclus dans les pages
 
-**Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
+**Utilisation de la réponse :** `utilisée telle quelle`
 
-- **Modifications faites par l'étudiant et raison :**
-- **Vérification :** comment la réponse a été testée (exécution, comparaison avec la page correspondante de `template/version-A` dans le navigateur, lecture du code)
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
+- **Modifications faites par l'étudiant et raison :** Aucune
+- **Vérification :**  comparaison avec les pages initiales dans le template 
+- **Fichier(s) et commit concernés :** index.html, products.html, single-products.html, b23e3f2
+- **Explication personnelle :** ya pas vraiment de fonctionnalité mais juste le style a été extraits des pages et les header et footer aussi 
 
 ### Prompt n° 2
 
-- **Date et heure :**
-- **Auteur :**
-- **Outil et modèle :**
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 9hh30
+- **Auteur :** RAJAONSON Nomena Frédéric
+- **Outil et modèle :** Gemini
+- **Étape concernée :** 0
+- **Objectif visé :** adapter les étapes de séparations css, header et footer dans la structure flight
 
 **Prompt envoyé :**
 
 ```text
+du coup ma structure de fichiers est comme ca en fait, du coup il faudrait que Avec Flight, le header et le footer sont écrits une seule fois puis injectés dans un layout. Arrange les pages , les imports de styles dans layout et fait que ca suive la structure flight
 ```
 
 **Réponse de l'IA (résumé) :**
-
+il a adapté et changé légerement le contenu de page pour s'adapter à flight, les liens en routes, et injecter les style et header et footer dans layout.php et il a cree la fonction page qui permet de charger les header footer et body sur les pages, et les routes qui mènent aux pages tout en chargent les affichages
 > ...
 
-**Utilisation de la réponse :**
+**Utilisation de la réponse :** `utilisée telle quelle`
 
-- **Modifications faites par l'étudiant et raison :**
-- **Vérification :**
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :**
+- **Modifications faites par l'étudiant et raison :** Aucune
+- **Vérification :** Tester tous les liens, comparer avec les pages initiales du templates, lire le code
+- **Fichier(s) et commit concernés :** index.php, products.php, single-products.php, layout.php, footer.php, header.php, index.php, b23e3f2
+- **Explication personnelle :** Le code prépare Flight et la base SQLite, puis crée une petite fonction page() qui récupère le header, le contenu de la page demandée et le footer pour tout mettre dans le layout, pendant que les routes (Flight::route) disent quelle page afficher selon l'URL visitée.
 
 *(ajouter autant de blocs que nécessaire)*
 
