@@ -7,9 +7,9 @@
     </div>
     <div class="footer-col">
       <b>Boutique</b>
-      <a href="/#femmes">Femmes</a>
-      <a href="/#hommes">Hommes</a>
-      <a href="/#enfants">Enfants</a>
+      <?php foreach ($categories as $cat): ?>
+        <a href="/categorie/<?= $cat['id'] ?>"><?= $cat['nom'] ?></a>
+      <?php endforeach; ?>
     </div>
     <div class="footer-col">
       <b>Liens utiles</b>

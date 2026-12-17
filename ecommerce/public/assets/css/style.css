@@ -56,6 +56,10 @@ a:hover {
   border: 0;
 }
 
+.categories-grid .category-card:nth-child(even) {
+  transform: translateY(56px);
+}
+
 .btn-primary {
   background: #B4472B;
   color: #fff;

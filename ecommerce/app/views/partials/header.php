@@ -4,10 +4,12 @@
   <a href="/" class="site-logo">Hexashop</a>
   <nav class="site-nav">
     <a href="/">Accueil</a>
-    <a href="/#femmes">Femmes</a>
-    <a href="/#hommes">Hommes</a>
-    <a href="/#enfants">Enfants</a>
-    <a href="/products"<?= ($pageActive ?? '') === 'produits' ? ' class="active"' : '' ?>>Produits</a>
+    <?php foreach ($categories as $cat): ?>
+      <a href="/categorie/<?= htmlspecialchars($cat['id']) ?>">
+        <?= htmlspecialchars($cat['nom']) ?>
+      </a>
+    <?php endforeach; ?>
+    <a href="/products"<?= $pageActive === 'produits' ? ' class="active"' : '' ?>>Produits</a>
     <a href="#">À propos</a>
     <a href="#contact">Contact</a>
   </nav>

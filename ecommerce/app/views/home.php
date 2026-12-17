@@ -18,10 +18,9 @@
 
   <div class="marquee-band">
     <div class="container marquee-content">
-      <span>Femmes</span>
-      <span>Hommes</span>
-      <span>Enfants</span>
-      <span>Accessoires</span>
+      <?php foreach ($categories as $cat): ?>
+        <span><?= htmlspecialchars($cat['nom']) ?></span>
+      <?php endforeach; ?>
     </div>
   </div>
 
@@ -31,22 +30,15 @@
       <p class="section-desc">Chaque univers a sa collection, ses coupes et ses nouveautés de la saison.</p>
     </div>
     <div class="categories-grid">
-      <a href="#femmes" class="category-card">
-        <img src="/assets/images/women-01.jpg" alt="Femmes" class="category-img">
-        <span class="category-meta"><span class="category-name">Femmes</span><span class="category-num">01</span></span>
-      </a>
-      <a href="#hommes" class="category-card category-card-offset">
-        <img src="/assets/images/men-02.jpg" alt="Hommes" class="category-img">
-        <span class="category-meta"><span class="category-name">Hommes</span><span class="category-num">02</span></span>
-      </a>
-      <a href="#enfants" class="category-card">
-        <img src="/assets/images/kid-01.jpg" alt="Enfants" class="category-img">
-        <span class="category-meta"><span class="category-name">Enfants</span><span class="category-num">03</span></span>
-      </a>
-      <a href="#" class="category-card category-card-offset">
-        <img src="/assets/images/baner-right-image-04.jpg" alt="Accessoires" class="category-img">
-        <span class="category-meta"><span class="category-name">Accessoires</span><span class="category-num">04</span></span>
-      </a>
+      <?php $n = 1; foreach ($categories as $cat): ?>
+        <a href="/categorie/<?= $cat['id'] ?>" class="category-card">
+          <img src="/assets/images/<?= $cat['image'] ?>" alt="<?= $cat['nom'] ?>" class="category-img">
+          <span class="category-meta">
+            <span class="category-name"><?= $cat['nom'] ?></span>
+            <span class="category-num">0<?= $n++ ?></span>
+          </span>
+        </a>
+      <?php endforeach; ?>
     </div>
   </section>
 

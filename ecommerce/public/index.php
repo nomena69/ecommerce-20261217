@@ -1,6 +1,9 @@
 <?php
 // public/index.php
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../app/models/categorie.php';
+
+
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
@@ -8,12 +11,14 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
+
 function page($vue, $donnees = []) {
     $titre      = $donnees['titre'] ?? 'Atelier éditorial';
     $pageActive = $donnees['pageActive'] ?? '';
+    $categories = (new categorie())->liste_categorie();
 
-    Flight::render('partials/header', ['pageActive' => $pageActive], 'header');
-    Flight::render('partials/footer', [], 'footer');
+    Flight::render('partials/header', ['pageActive' => $pageActive, 'categories' => $categories], 'header');
+    Flight::render('partials/footer', ['categories' => $categories], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
 }
