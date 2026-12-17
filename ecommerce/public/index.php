@@ -2,9 +2,11 @@
 // public/index.php
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
 
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
+
 
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -28,7 +30,24 @@ Flight::route('GET /', function () {
 });
 
 Flight::route('GET /products', function () {
-    page('products', ['titre' => 'Produits', 'pageActive' => 'produits']);
+    $produits = produit::tous_les_produits();
+    page('products', [
+        'titre'             => 'Tous nos produits',
+        'pageActive'        => 'produits',
+        'produits'          => $produits,
+        'categorieActiveId' => null
+    ]);
+});
+
+Flight::route('GET /categorie/@id', function ($id) {
+    $idCategorie = (int) $id;
+    $produits = produit::produits_par_categorie($idCategorie);
+    page('products', [
+        'titre'             => 'Catégorie #' . $idCategorie,
+        'pageActive'        => 'produits',
+        'produits'          => $produits,
+        'categorieActiveId' => $idCategorie
+    ]);
 });
 
 Flight::route('GET /product', function () {
