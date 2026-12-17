@@ -11,18 +11,18 @@
 | Champ | Valeur |
 |---|---|
 | Promotion / groupe | DSP6 |
-| Date du TD | 2026-12-17 |
+| Date du TD | 17/12/2026 |
 | Dépôt Git (URL) | https://github.com/nomena69/ecommerce-20261217.git |
 | Branche rendue | `main` |
 | Dernier commit rendu (hash) | |
-| Lien vers le dépôt public ou accès donné à l'enseignant | |
+| Lien vers le dépôt public ou accès donné à l'enseignant | https://github.com/nomena69/ecommerce-20261217.git |
 
 ### Membres du groupe
 
 | N° | Nom | Prénom | Numéro d'étudiant | E-mail | Identifiant Git (pseudo et e-mail des commits) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
+| 1 | RAZAFINDRALAMBO | Tafita Helinombana Mahay | 4651  | helinombana@gmail.com | Helinombana |
+| 2 | RAJAONSON | Nomena Frédéric | 4866 | nomena.rajaonson7@gmail.com | nomena69 |
 
 > L'identifiant Git doit correspondre aux auteurs des commits (`git config user.name` et `git config user.email`). Chaque membre fait ses propres commits depuis son compte.
 
@@ -34,7 +34,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
-| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | | | | |
+| 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | Init-Structure |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | | | | |
 | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
@@ -47,7 +47,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
-| *Exemple* 17/12/2026 | 08:30 | 09:10 | Prénom NOM | 1 | Création de `categorie`, fonction `liste_categories()`, menu et vignettes de l'accueil en boucle | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php`, `app/views/home.php` | `a1b2c3d` | OK |
+| 17/12/2026 | 9h10 | 10h10  | RAJAONSON Nomena Frédéric | 1 | Création de la structure Flight, séparation des styles, header et footer | home.php, products.php, single-products.php  |  | OK  |
 | | | | | | | | | |
 | | | | | | | | | |
 | | | | | | | | | |

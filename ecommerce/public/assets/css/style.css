@@ -1,0 +1,866 @@
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+body {
+  margin: 0;
+  background: #F5EFE6;
+  color: #1F1B16;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #B4472B;
+}
+
+/* ==========================================================================
+   Utilitaires & Composants communs
+   ========================================================================== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+.sr-only {
+  position: absolute;
+  left: -9999px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #B4472B;
+  font-weight: 700;
+}
+
+.eyebrow-light {
+  color: #E9C9A8;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 0;
+}
+
+.btn-primary {
+  background: #B4472B;
+  color: #fff;
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  opacity: 0.92;
+}
+
+.btn-dark {
+  height: 56px;
+  background: #1F1B16;
+  color: #F5EFE6;
+  padding: 0 32px;
+  font-size: 16px;
+}
+
+.btn-light {
+  align-self: flex-start;
+  background: #F5EFE6;
+  color: #1F1B16;
+  padding: 15px 30px;
+}
+
+.btn-outline {
+  border: 1.5px solid #1F1B16;
+  padding: 11px 22px;
+  font-size: 14px;
+}
+
+.btn-full {
+  width: 100%;
+  height: 60px;
+  font-size: 17px;
+}
+
+.link-underline {
+  font-weight: 700;
+  border-bottom: 2px solid #1F1B16;
+  padding: 6px 0;
+}
+
+.link-underline-sm {
+  font-size: 14px;
+  align-self: flex-start;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6B6358;
+  margin-bottom: 28px;
+}
+
+.breadcrumb-lg {
+  margin-bottom: 32px;
+}
+
+.breadcrumb-current {
+  color: #1F1B16;
+  font-weight: 700;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px 40px;
+  margin-bottom: 56px;
+}
+
+.section-header-bordered {
+  padding-top: 56px;
+  border-top: 1.5px solid #1F1B16;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 52px;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.section-title-sm {
+  font-size: 48px;
+}
+
+.section-title-mb {
+  margin-bottom: 56px;
+}
+
+.section-title em {
+  color: #B4472B;
+}
+
+.section-desc {
+  margin: 0;
+  max-width: 380px;
+  color: #4A433A;
+}
+
+/* ==========================================================================
+   Header & Barre d'annonce
+   ========================================================================== */
+.announcement-bar {
+  background: #1F1B16;
+  color: #F5EFE6;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+}
+
+.site-header {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.site-logo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.site-nav a {
+  padding: 10px 0;
+}
+
+.site-nav a.active {
+  color: #B4472B;
+  border-bottom: 2px solid #B4472B;
+}
+
+/* ==========================================================================
+   Page Accueil : Hero
+   ========================================================================== */
+.hero {
+  padding-top: 48px;
+  padding-bottom: 96px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 76px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.hero-title em {
+  color: #B4472B;
+  font-weight: 400;
+}
+
+.hero-text {
+  margin: 0;
+  font-size: 19px;
+  max-width: 460px;
+  color: #4A433A;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+}
+
+.hero-media {
+  position: relative;
+  height: 640px;
+}
+
+.hero-img-main {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 68%;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+.hero-img-circle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid #F5EFE6;
+}
+
+.hero-img-small {
+  position: absolute;
+  left: 6%;
+  top: 40px;
+  width: 150px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.hero-badge {
+  position: absolute;
+  right: -4px;
+  bottom: 34px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: #B4472B;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.15;
+  padding: 12px;
+  box-sizing: border-box;
+  transform: rotate(-10deg);
+}
+
+/* ==========================================================================
+   Page Accueil : Bandeau catégories
+   ========================================================================== */
+.marquee-band {
+  background: #4F5B3A;
+  color: #F5EFE6;
+  overflow: hidden;
+}
+
+.marquee-content {
+  padding-top: 34px;
+  padding-bottom: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 40px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 40px;
+}
+
+/* ==========================================================================
+   Page Accueil : Univers (4 façons de s'habiller)
+   ========================================================================== */
+.categories-section {
+  padding-top: 112px;
+  padding-bottom: 40px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.category-card-offset {
+  margin-top: 56px;
+}
+
+.category-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+.category-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.category-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 28px;
+}
+
+.category-num {
+  font-size: 13px;
+  color: #6B6358;
+}
+
+/* ==========================================================================
+   Page Accueil : Nouveautés
+   ========================================================================== */
+.new-arrivals {
+  padding-top: 96px;
+  padding-bottom: 40px;
+}
+
+.arrival-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 24px;
+  padding: 40px 0;
+  border-top: 1.5px solid #1F1B16;
+}
+
+.arrival-row-last {
+  border-bottom: 1.5px solid #1F1B16;
+}
+
+.arrival-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arrival-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+}
+
+.arrival-desc {
+  margin: 0;
+  color: #4A433A;
+  font-size: 15px;
+}
+
+/* ==========================================================================
+   Cartes Produits (Partagé Accueil, Produits, Détail)
+   ========================================================================== */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.product-card-lg {
+  gap: 12px;
+}
+
+.product-card-offset {
+  margin-top: 56px;
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 370 / 390;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.product-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 20px;
+}
+
+.product-name-md {
+  font-size: 22px;
+}
+
+.product-name-lg {
+  font-size: 24px;
+}
+
+.product-price {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Page Accueil : Maroquinerie & Newsletter
+   ========================================================================== */
+.feature-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.feature-banner {
+  background: #4F5B3A;
+  color: #F5EFE6;
+  border-radius: 28px;
+  padding: 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.feature-text {
+  margin: 0;
+  max-width: 420px;
+  font-size: 17px;
+}
+
+.feature-gallery {
+  display: flex;
+  gap: 20px;
+}
+
+.feature-img {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+.feature-img-offset {
+  margin-top: 48px;
+}
+
+.newsletter-section {
+  padding-top: 40px;
+  padding-bottom: 112px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.newsletter-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 760px;
+}
+
+.newsletter-title em {
+  color: #B4472B;
+}
+
+.newsletter-desc {
+  margin: 0;
+  color: #4A433A;
+  max-width: 460px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+}
+
+.newsletter-input {
+  flex: 1 1 280px;
+  min-width: 0;
+  height: 56px;
+  box-sizing: border-box;
+  border: 1.5px solid #1F1B16;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 16px;
+  color: #1F1B16;
+}
+
+/* ==========================================================================
+   Page Produits
+   ========================================================================== */
+.page-header {
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.page-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px 48px;
+}
+
+.page-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.page-title em {
+  color: #B4472B;
+}
+
+.page-subtitle {
+  margin: 0;
+  max-width: 340px;
+  color: #4A433A;
+  font-size: 17px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: 48px;
+  padding: 14px 0;
+  border-top: 1.5px solid #1F1B16;
+  border-bottom: 1px solid #CFC5B5;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.filter-bar a {
+  padding: 8px 0;
+}
+
+.filter-bar a.active {
+  font-weight: 700;
+  border-bottom: 2px solid #B4472B;
+  color: #B4472B;
+}
+
+.products-section {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 48px 28px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 80px;
+  font-weight: 700;
+}
+
+.pagination a {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #1F1B16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination a.active {
+  background: #1F1B16;
+  color: #F5EFE6;
+  border: 0;
+}
+
+/* ==========================================================================
+   Page Détail Produit
+   ========================================================================== */
+.single-product-section {
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+.single-product-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
+  gap: 64px;
+  align-items: start;
+}
+
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-gallery-main {
+  width: 100%;
+  aspect-ratio: 770 / 400;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.product-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-gallery-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.single-product-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.single-product-price {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 36px;
+  color: #B4472B;
+}
+
+.single-product-desc {
+  margin: 0;
+  font-size: 18px;
+  color: #4A433A;
+  max-width: 480px;
+}
+
+.purchase-box {
+  border-top: 1.5px solid #1F1B16;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qty-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.qty-label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #1F1B16;
+  background: transparent;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  color: #1F1B16;
+}
+
+.qty-value {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+}
+
+.total-value {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.related-section {
+  padding-top: 0;
+  padding-bottom: 112px;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 28px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: #1F1B16;
+  color: #E8E0D2;
+}
+
+.footer-grid {
+  padding-top: 80px;
+  padding-bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 40px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 32px;
+  color: #F5EFE6;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 14px;
+  max-width: 260px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.footer-col b {
+  color: #F5EFE6;
+  font-size: 15px;
+}
+
+.footer-col a {
+  padding: 4px 0;
+}
+
+.footer-bottom {
+  padding-bottom: 40px;
+  font-size: 13px;
+  color: #B9B0A0;
+}
