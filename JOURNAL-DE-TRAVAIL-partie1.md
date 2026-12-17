@@ -36,8 +36,8 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | b23e3f2 |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Gemini | Terminé | f4bc415 |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | E2 | Gemini | Terminé |  |
-| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | E2 | Gemini | Terminé | e46a0cf|
+| 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | E1 | Gemini | Partiel | eb937b4 |
 
 ---
 
@@ -48,9 +48,9 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 | Date | Début | Fin | Auteur | Étape | Travail réalisé | Fichiers touchés | Commit(s) | Résultat (OK, partiel, bloqué) |
 |---|---|---|---|---|---|---|---|---|
 | 17/12/2026 | 9h10 | 10h10  | RAJAONSON Nomena Frédéric | 0 | Création de la structure Flight, séparation des styles, header et footer | home.php, products.php, single-products.php  | b23e3f2  | OK  |
-| | | | | | | | | |
-| | | | | | | | | |
-| | | | | | | | | |
+| 17/12/2026 | 9h | 11h | RAZAFINDRALAMBO Tafita Helinombana Mahay | 1 | Categorie realiser et dynamique via la base | categorie.php, home.php, footer.php, header.php, index.php | f4bc415 | ok |
+| 17/12/2026 | 11h | 12h | RAJAONSON Nomena Frédéric | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | products.php , index.php , home.php | e46a0cf | ok |
+| 17/12/2026 | 11h | 12h | 	RAZAFINDRALAMBO Tafita Helinombana Mahay | 3 | mettre le singular product fonctionnel et dynamique avec la base et les autres pages |  produit.php, products.php, single-product.php ,index.php | eb937b4 | partiel |
 
 ---
 
@@ -236,23 +236,23 @@ git shortlog -sne --all
 
 | Étape | Terminé (oui, partiel, non) | Reste à faire ou limites connues |
 |---|---|---|
-| 0 | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 0 | oui | |
+| 1 | oui | |
+| 2 | oui | |
+| 3 | partiel | produit inexistant |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Le dépôt est accessible à l'enseignant (public ou accès accordé)
-- [ ] Le lien du dépôt et le hash du dernier commit sont renseignés (section 1)
-- [ ] Tous les membres ont des commits à leur nom
+- [x] Le dépôt est accessible à l'enseignant (public ou accès accordé)
+- [x] Le lien du dépôt et le hash du dernier commit sont renseignés (section 1)
+- [x] Tous les membres ont des commits à leur nom
 - [ ] Les messages de commit suivent le format `[etape-N] description courte`
-- [ ] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits)
+- [x] Le fichier `sql/schema.sql` crée la base et insère des données de test (catégories et produits)
 - [ ] Le projet démarre avec `composer install` puis `php -S localhost:8000 -t public`
-- [ ] Les pages d'accueil, de liste et de fiche sont fidèles à `index.html`, `products.html` et `single-product.html` (couleurs, polices, images)
+- [x] Les pages d'accueil, de liste et de fiche sont fidèles à `index.html`, `products.html` et `single-product.html` (couleurs, polices, images)
 - [ ] Les chemins des images et des feuilles CSS commencent par `/` et les styles sont dans `public/assets/css/`
 - [ ] Les sections 2, 3, 4 et 6 sont remplies
 - [ ] Chaque prompt IA figure dans la section 4, avec son auteur
-- [ ] Les lignes d'exemple ont été supprimées
+- [x] Les lignes d'exemple ont été supprimées
