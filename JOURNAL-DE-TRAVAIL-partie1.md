@@ -36,7 +36,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | b23e3f2 |
 | 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Gemini | Terminé | f4bc415 |
-| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
+| 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | E2 | Gemini | Terminé |  |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
 
 ---
