@@ -35,7 +35,7 @@ Une ligne par étape de la partie 1 (étapes 0 à 3). Le statut prend l'une des 
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, extraction du CSS (`style.css`), chemins `/assets/images` | E2 | Gemini | Terminé | b23e3f2 |
-| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Gemini | Terminé |  |
+| 1 | Table `categorie`, menu, bande, vignettes et footer issus de la base | E1 | Gemini | Terminé | f4bc415 |
 | 2 | Table `produit`, page `/produits` et filtre par catégorie, nouveautés de l'accueil | | | | |
 | 3 | Fiche produit dynamique (prix, quantité et total), produits similaires | | | | |
 
@@ -109,6 +109,83 @@ il a adapté et changé légerement le contenu de page pour s'adapter à flight,
 - **Vérification :** Tester tous les liens, comparer avec les pages initiales du templates, lire le code
 - **Fichier(s) et commit concernés :** index.php, products.php, single-products.php, layout.php, footer.php, header.php, index.php, b23e3f2
 - **Explication personnelle :** Le code prépare Flight et la base SQLite, puis crée une petite fonction page() qui récupère le header, le contenu de la page demandée et le footer pour tout mettre dans le layout, pendant que les routes (Flight::route) disent quelle page afficher selon l'URL visitée.
+
+
+### Prompt n° 3
+
+- **Date et heure :** 9h50
+- **Auteur :** RAZAFINDRALAMBO Tafita Helinombana Mahay
+- **Outil et modèle :** Gemini
+- **Étape concernée :** 1
+- **Objectif visé :** utiliser la base de donnees sqlite avec du code php pour rendre les liens et affichage des categories de maniere dynamique a la base
+**Prompt envoyé :**
+
+```text
+2.3 Séparer header, footer et contenu 
+
+Dans le template, le header et le footer sont recopiés dans chacune des trois pages. Chaque 
+
+page se découpe en trois parties : le header (bandeau d'annonce, logo, menu, bouton Panier), 
+
+le contenu propre à la page et le footer. Avec Flight, le header et le footer sont écrits une seule 
+
+fois puis injectés dans un layout. 
+
+// dans une route 
+
+Flight::render('partials/header', ['categories' => $cats], 'header'); 
+
+Flight::render('partials/footer', [], 'footer'); 
+
+Flight::render('home', [], 'contenu'); 
+
+Flight::render('layout', ['titre' => 'Accueil']); 
+
+  
+
+// app/views/layout.php 
+
+<!DOCTYPE html><html lang="fr"><head> 
+
+  <meta charset="utf-8"><title><?= htmlspecialchars($titre) ?> - Hexashop</title> 
+
+  <!-- copier ici les 3 balises <link> Google Fonts du template --> 
+
+  <link rel="stylesheet" href="/assets/css/style.css"> 
+
+</head> 
+
+<body> 
+
+  <?= $header ?> 
+
+  <?= $contenu ?> 
+
+  <?= $footer ?> 
+
+</body></html> 
+
+Pour éviter de répéter ces 4 lignes dans chaque route, écrire une fonction de rendu commune, 
+
+par exemple page($vue, $donnees). 
+
+ 
+
+ 
+
+explique moi cette partie
+```
+
+**Réponse de l'IA (résumé) :**
+Pour eviter de repeter en copier coller le meme bloc de code , et de modifier un par un dans le cas d'une demande de modifiacation , il est preferable de n'avoir qu'un seul fichier que l'on pourrait "inclure dans les autres pages" en gardant le HTML dans un variable recuperable (sans perdre la variable que tu voulais envoyer a la base) pour une meilleur flexibiliter
+> ...
+
+**Utilisation de la réponse :** `comprehension de l'utiliter de la fonction page pour mieux comprendre pourquoi je devais ajouter des fonctions en elle et quelle variable elle permettait de recuperer pour pouvoir rendre dynamique les footer `
+
+- **Modifications faites par l'étudiant et raison :** Aucune
+- **Vérification :** Tester tous les liens, comparer avec les pages initiales du templates, lire le code
+- **Fichier(s) et commit concernés :** categorie.php, home.php, footer.php, header.php, shop.db, style.css, index.php, f4bc415
+- **Explication personnelle :** Chaque render envoie une variable aux pages concernees que je n'aurais qu'a boucler dans les pages concercnees . variables qui sont recuperer via la fonction de liste_categorie qui se connecte a la base et fait une requete pour obtenir les donees.
 
 *(ajouter autant de blocs que nécessaire)*
 
