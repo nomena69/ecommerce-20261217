@@ -14,7 +14,8 @@
 | Date du TD | 17/12/2026 |
 | Dépôt Git (URL) | https://github.com/nomena69/ecommerce-20261217.git |
 | Branche rendue | `main` |
-| Dernier commit rendu (hash) | |
+| Dernier commit rendu (hash) | a52e96a
+ |
 | Lien vers le dépôt public ou accès donné à l'enseignant | https://github.com/nomena69/ecommerce-20261217.git |
 
 ### Membres du groupe
@@ -193,8 +194,9 @@ Pour eviter de repeter en copier coller le meme bloc de code , et de modifier un
 
 | N° | Auteur | Étape | Utilisation (telle quelle, modifiée, rejetée) | Commit |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | E2 | Adaptation des pages en vues Flight (`layout.php`, `header.php`, `footer.php`, fonction `page()`) | utilisée telle quelle | b23e3f2 |
+| 2 | E2 | Création des données SQL et des méthodes dans `ProduitModel.php` / `produit.php` (`tous_les_produits`, `produits_par_categorie`, `derniers_produits`) | modifiée (enlevé `bindValue` et adapté les IDs des catégories) |  |
+| 3 | E1 | Vérification des liens dans `header.php`, `footer.php` et tests des pages après passage à Flight | utilisée telle quelle |  |
 
 ---
 
@@ -202,7 +204,10 @@ Pour eviter de repeter en copier coller le meme bloc de code , et de modifier un
 
 | Date | Auteur | Étape | Problème (message d'erreur exact) | Cause trouvée | Solution appliquée | Source utilisée (cours, documentation, IA, camarade) |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| 2026-12 | E1 | Mise en place du layout et des routes Flight | Certaines pages ou liens ne menaient pas au bon endroit au début | Les anciens liens HTML du template n'étaient pas tous changés en routes Flight | Vérification des liens dans les vues et harmonisation des routes | cours / IA |
+| 2026-12 | E2 | Filtrage par catégorie (`/categorie/@id`) | Images cassées (ne s'affichent pas sur les pages de catégories) | Dans la base SQLite le chemin était `assets/images/...` sans `/` devant, donc le navigateur cherchait dans `/categorie/assets/images/...` | Ajout d'une condition PHP pour mettre `/` devant `photo` si elle ne commence pas par `/` | IA |
+| 2026-12 | E2 | Retour sur le filtre « Tout » | Erreur / page introuvable en cliquant sur « Tout » | Le lien pointait vers `/produits` alors que la route déclarée dans `index.php` était `/products` | Remplacement du lien par `/products` dans `products.php` | IA |
+| 2026-12 | E2 | Redirection vers la fiche d'un produit | Le clic sur un produit dans `home.php` ne charge pas le bon produit | La route `GET /product` n'avait pas de paramètre `@id` ni d'appel à `produit_par_id()` | Ajout du chargement du produit via l'identifiant dans `index.php` | IA |
 
 ---
 
@@ -221,19 +226,19 @@ git shortlog -sne --all
     
 | Membre | Nombre de commits | Part estimée du travail (%) | Parties réalisées |
 |---|---|---|---|
-| | | | |
-| | | | |
+| E1 | 8 | 55% | Etape 1, 3 |
+| E2 | 6 | 45%| Etape 0, 2 |
 
-### Questions de compréhension (réponses individuelles, 3 lignes maximum)
+  ### Questions de compréhension (réponses individuelles, 3 lignes maximum)
 
-| Question | Réponse de l'étudiant 1 | Réponse de l'étudiant 2 |
+  | Question | Réponse de l'étudiant 1 | Réponse de l'étudiant 2 |
 |---|---|---|
-| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | | |
-| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | | |
-| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | | |
-| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | | |
+| Pourquoi les chemins `assets/images/...` du template ont-ils été remplacés par `/assets/images/...` ? | Parce que quand on va sur `/categorie/1`, sans le `/` le navigateur croit que les images sont dans un dossier `/categorie/` et du coup elles s'affichent plus. Avec le `/` au début ça repart toujours de la racine du site. | Sans le slash, dès qu'il y a un sous-chemin dans l'URL comme `/categorie/2`, le navigateur cherche pas au bon endroit. Le `/` force à partir du début du dossier public. |
+| Pourquoi les styles écrits en ligne dans les pages du template ont-ils été regroupés dans `style.css` avec des variables CSS ? | Pour pas avoir à répéter le même code CSS partout dans chaque page. Avec un seul fichier et des variables, si on veut changer une couleur ou une taille on change qu'à un seul endroit. | C'est plus propre à lire et plus facile à modifier quand on travaille à deux, au lieu de chercher les styles un peu partout dans les balises HTML. |
+| Pourquoi utilise-t-on une requête préparée au lieu de concaténer l'identifiant dans le SQL ? | Pour éviter que quelqu'un tape du SQL bizarre dans l'URL à la place de l'id et casse ou lise notre base de données (les injections SQL). La requête préparée protège ça. | Parce que coller directement l'id dans la chaîne SQL c'est dangereux pour la sécurité. Avec `:id` ou `?`, PDO gère ça proprement et ça évite les piratages. |
+| Quelle partie du code a été la plus difficile à écrire, et pourquoi ? | La partie où il faut passer les données de `index.php` vers `home.php` pour les nouveautés par catégorie, parce qu'il y avait une boucle dans une boucle et je me perdais un peu avec les tableaux et les IDs. | Comprendre comment Flight assemble `header`, `footer`, le contenu et `layout` avec la fonction `page()`, et aussi vérifier que les bons chemins et noms de routes correspondent partout. |
 
----
+  ---
 
 ## 7. Auto-évaluation
 
